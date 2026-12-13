@@ -16,6 +16,10 @@ const { createLabRouter } = require('./routes/labs');
 const { validateRequiredEnvironment } = require('./config');
 const postgres = require('./data/postgres');
 
+function isMutation(method) {
+  return ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method);
+}
+
 function createApp({
   db = createDatabase(),
   googleClient,
@@ -55,7 +59,7 @@ function createApp({
 
   app.use(express.json({ limit: '16kb' }));
   app.use('/api', (req, res, next) => {
-    if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
+    if (!isMutation(req.method)) {
       next();
       return;
     }
