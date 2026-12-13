@@ -131,7 +131,7 @@ async function handle(msg, labBookingTools) {
         const result = await labBookingTools.call(name, args);
         if (result) return toolResult(msg.id, result.text, result.isError);
       } catch (error) {
-        console.error('MCP tool execution failed:', error.message);
+        console.error('MCP tool execution failed.');
         return toolResult(msg.id, 'The tool could not complete the request.', true);
       }
     }

@@ -54,6 +54,31 @@ function createApp({
   const publicDirectory = path.join(__dirname, '..', 'public');
 
   app.use(express.json({ limit: '16kb' }));
+  app.use('/api', (req, res, next) => {
+    if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
+      next();
+      return;
+    }
+
+    const origin = req.get('origin');
+    if (origin) {
+      try {
+        if (new URL(origin).host !== req.get('host')) {
+          res.status(403).json({ error: 'Cross-origin requests are not allowed.' });
+          return;
+        }
+      } catch {
+        res.status(403).json({ error: 'Cross-origin requests are not allowed.' });
+        return;
+      }
+    }
+
+    if (req.get('sec-fetch-site') === 'cross-site') {
+      res.status(403).json({ error: 'Cross-origin requests are not allowed.' });
+      return;
+    }
+    next();
+  });
   app.use('/api/auth', authRouter);
 
   async function requireUser(req, res, next) {
