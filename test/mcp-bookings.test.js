@@ -68,3 +68,30 @@ test('MCP booking tools require a valid session and enforce owner authorization 
     db.close();
   }
 });
+
+test('R2 MCP execution failures do not log internal error text', async () => {
+  const tools = {
+    call: async () => {
+      throw new Error('database secret: postgres://admin:password@internal/db');
+    }
+  };
+  const originalError = console.error;
+  const logged = [];
+  console.error = (...args) => logged.push(args.join(' '));
+
+  try {
+    const reply = await handle({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'tools/call',
+      params: { name: 'book_lab_slot', arguments: { slotId: 1 } }
+    }, tools);
+
+    assert.equal(reply.result.isError, true);
+    assert.equal(reply.result.content[0].text, 'The tool could not complete the request.');
+    assert.equal(logged.length, 1);
+    assert.equal(logged[0], 'MCP tool execution failed.');
+  } finally {
+    console.error = originalError;
+  }
+});
