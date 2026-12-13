@@ -223,6 +223,30 @@ test('AC-17 another student receives 403 and a signed-out request receives 401 w
   });
 });
 
+test('R1 cross-origin API mutation with a valid session is refused', async () => {
+  await withServer(async ({ db, origin }) => {
+    const users = createUserRepository(db);
+    const pass = await bcrypt.hash('pass', 12);
+    users.create('student@example.edu', pass);
+    const cookie = await signIn(origin, 'student@example.edu', 'pass');
+    const slot = db.prepare('SELECT id FROM lab_slots LIMIT 1').get();
+
+    const res = await fetch(`${origin}/api/bookings`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Cookie': cookie,
+        'Origin': 'https://evil.example'
+      },
+      body: JSON.stringify({ slotId: slot.id })
+    });
+
+    assert.equal(res.status, 403);
+    assert.equal((await res.json()).error, 'Cross-origin requests are not allowed.');
+    assert.equal(db.prepare('SELECT reserved_seats FROM lab_slots WHERE id = ?').get(slot.id).reserved_seats, 0);
+  });
+});
+
 test('AC-15 booking a slot that does not exist leaves the database unchanged', async () => {
   await withServer(async ({ db, origin }) => {
     const users = createUserRepository(db);
