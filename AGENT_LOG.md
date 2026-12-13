@@ -85,3 +85,10 @@ Manual status check: exercised real HTTP requests against an isolated in-memory 
 - Checkpoints: `npm test` passed 50 tests and 12 MCP checks; `npm run coverage` passed with 100% service coverage and 87.78% overall line coverage; `npm run build` passed; `node checks/ex4.mjs` passed 34/34.
 - Went wrong: the cached Chromium executable was unavailable in this session, so the new controls do not yet have refreshed screenshot evidence; API and service behavior are covered by tests.
 - Changed by hand: added availability filter controls, manager lab creation/listing, lab selection when creating slots, Postgres/SQLite data access and manager-protected routes; updated the spec and UI/readiness notes. Reused the existing `labs` table; no migration or dependency changes.
+
+## 2026-12-13 · Exercise 5 adversarial review
+- Goal: act as the peer reviewer, verify real findings against this repository, and apply test-first fixes for confirmed problems.
+- Delegated: one static pass and one independent attack-oriented pass over routes, MCP tools, model input, UI semantics, and data boundaries.
+- Checkpoints: checked cited files manually and recorded `REVIEW.md` verdicts. R1 and R2 were written as failing regression tests before their application fixes.
+- Went wrong: `node_modules` was absent, so `npm test` could not run and the user was asked for approval to install dependencies. No approval arrived, so the test suite remained unverified for the final review fixes.
+- Changed by hand: added origin checks for mutating API requests, removed MCP exception text from logs, wrote the review and defence notes, and added R1/R2 regression tests.
