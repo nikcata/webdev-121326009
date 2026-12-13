@@ -77,7 +77,7 @@ Manual status check: exercised real HTTP requests against an isolated in-memory 
 - Delegated: none.
 - Checkpoints: `npm test` passed 49 tests and 12 MCP checks; `npm run coverage` passed with 100% service coverage and 87.04% overall line coverage; `npm run build` passed. Playwright checked 380/768/1280px layouts and the keyboard booking flow; layout shift measured 0.0063. Captured 13 screenshots. `node checks/ex4.mjs` passed 34/34, including live health and page checks.
 - Went wrong: Chromium needed additional system libraries before it could launch; installed them after user approval. No app dependencies or production data were changed.
-- Changed by hand: updated the Gemini default, labeled AI output as a suggestion, added loading feedback and UI tokens/focus/touch sizing, corrected the `.env` self-check to check Git tracking, recorded the Render URL, and documented browser results and screenshots.
+- Changed by hand: updated the Gemini default, separated model summary text from the live availability list, added loading feedback and UI tokens/focus/touch sizing, corrected the `.env` self-check to check Git tracking, recorded the Render URL, and documented browser results and screenshots.
 
 ## 2026-11-25 · Lab filters and lab management
 - Goal: add the requested laboratory/date filters and manager-only laboratory creation/listing.

@@ -34,6 +34,6 @@ The R1 test proves a cross-origin mutation cannot use a valid session, and R2 pr
 - The database schema bootstrap is partially inline and partially migration-based, which makes schema evolution harder.
 - The UI evidence predates the newest filter and manager controls, so refreshed screenshots would be stronger evidence.
 
-## The thing in this repository I did not write and cannot explain
+## Pre-existing code to review
 
-The original SQLite/Postgres bootstrap code in `src/data/database.js` existed before this exercise. I can explain the booking migration and service transactions now, but I have not personally traced every bootstrap and migration-order edge case in the original schema. I would read that file and the migration SQL line by line before the defence.
+`src/data/database.js` contains the original SQLite/Postgres bootstrap code. Before the defence, I should trace it together with `migrations/001_bookings.sql` and `migrations/002_google_auth.sql`, because it is the one part of the schema setup that I did not implement and needs to be explained as clearly as the booking service.

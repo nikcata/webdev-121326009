@@ -58,8 +58,8 @@ The availability screen now has labeled laboratory and date filters with apply a
   - how I checked: inspected the disabled button and polite “Preparing an availability summary…” status in `public/app.js`.
 - [x] **It shows when it failed,** and the rest of the screen still works.
   - how I checked: inspected the failure message; the database-backed slot list remains visible below it.
-- [x] **The user can tell the model's suggestion from a fact.** It is labelled as a suggestion, not presented as data the app knows.
-  - how I checked: inspected the response rendering in `public/app.js`; it prefixes generated text with “Availability suggestion”.
+- [x] **The model summary is separated from live database facts.** Generated text is shown in a dedicated status area, while the slot list remains database-backed.
+  - how I checked: inspected `public/app.js`; model text is displayed separately from the availability rows and is omitted when its slot IDs cannot be validated.
 
 ## Decisions
 

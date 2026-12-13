@@ -188,7 +188,7 @@ summaryButton.addEventListener('click', async () => {
   try {
     const result = await request('/api/lab-slots/summary');
     summaryMessage.textContent = result.summary
-      ? `Availability suggestion: ${result.summary} (Slots: ${result.slotIds.join(', ')})`
+      ? `${result.summary} (Slots: ${result.slotIds.join(', ')})`
       : 'Summary unavailable; the live lab availability list remains below.';
   } catch (error) {
     summaryMessage.textContent = error.message;
